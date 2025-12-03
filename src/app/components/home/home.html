@@ -1,0 +1,19 @@
+<div class="row row-cols-1 row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+  @for (car of displayedCars; track car.id) {
+    <div class="col card-container">
+      <div class="card" style="width: 18rem;">
+        <img [src]="car.imgUrl" class="card-img-top" [alt]="car.name">
+        <div class="card-body">
+          <h5 class="card-title">{{car.name}}</h5>
+          <p class="card-text">{{car.description}}</p>
+          <p class="card-text">{{car.rentPrice | currency}}/day</p>
+          <a [routerLink]="['/Details/',car.id]" class="btn btn-primary">Rent Now</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="more-container">
+  <button class="btn btn-primary" (click)="showMore()">Show more cars</button>
+</div>

@@ -1,0 +1,28 @@
+<div class="car-details-container">
+  <div class="img-container">
+    <img [src]="car.imgUrl" [alt]="car.name" />
+  </div>
+  <div>
+    <h3>{{car.name}}</h3>
+    <p class="description">{{car.description}}</p>
+    <div class="type-capacity-container">
+      <div class="type-container">
+        <span>Type Car:</span>
+        <span>{{car.type}}</span>
+      </div>
+      <div class="capacity-container">
+        <span>Capacity:</span>
+        <span>{{car.capacity}} Person</span>
+      </div>
+    </div>
+    <div class="rent-container">
+      <div class="rent-price-container">
+        <span>{{car.rentPrice | currency}}/</span>
+        <span>days</span>
+      </div>
+      <div>
+        <a [routerLink]="['/Rent/',carId]" class="btn btn-primary">Rent Now</a>
+      </div>
+    </div>
+  </div>
+</div>

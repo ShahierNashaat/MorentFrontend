@@ -1,0 +1,92 @@
+<div class="category-container">
+  <div class="side-bar">
+    <div class="types">
+      <p>Types</p>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateTypes('Sport',$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          Sport
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateTypes('SUV',$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          SUV
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateTypes('MPV',$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          MPV
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateTypes('Sedan',$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          Sedan
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateTypes('Coupe',$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          Coupe
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateTypes('Hatchback',$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          Hatchback
+        </label>
+      </div>
+    </div>
+    <div class="capacities">
+      <p>Capacities</p>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateCapacities(2,$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          2 Person
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateCapacities(4,$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          4 Person
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateCapacities(6,$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          6 Person
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" (change)="updateCapacities(8,$event)">
+        <label class="form-check-label" for="flexCheckDefault">
+          8 or More
+        </label>
+      </div>
+    </div>
+    <div class="maxPrice">
+      <label for="range1" class="form-label">Price</label>
+      <input type="range" class="form-range" id="range1" [(ngModel)]="maxPrice" (change)="updateMaxPrice($event)">
+      <p>Max. {{maxPrice}}</p>
+    </div>
+  </div>
+  <div class="cars-container">
+    <div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-1">
+      @for (car of displayedCars; track car.id) {
+        <div class="col card-container">
+          <div class="card" style="width: 18rem;">
+            <img [src]="car.imgUrl" class="card-img-top" [alt]="car.name">
+            <div class="card-body">
+              <h5 class="card-title">{{car.name}}</h5>
+              <p class="card-text">{{car.description}}</p>
+              <p class="card-text">{{car.rentPrice | currency}}/day</p>
+              <a [routerLink]="['/Details/',car.id]" class="btn btn-primary">Rent Now</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.category-container {
+  display: flex;
+  justify-content: start;
+  align-items: flex-start;
+}
+.side-bar {
+  flex-grow: 1;
+}
+.cars-container {
+  flex-grow: 3;
+}
+.card-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.maxPrice {
+  display: flex;
+  flex-direction: column;
+  width: 150px;
+}
+.types, .capacities, .maxPrice {
+  margin-bottom: 40px;
+}
+.types p, .capacities p, .maxPrice label {
+  color: #b8b8b8;
+}
+
+.types label, .capacities label, .maxPrice p {
+  color: #444444;
+}
+
+@media screen and (max-width: 600px) {
+  .category-container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}

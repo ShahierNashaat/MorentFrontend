@@ -1,0 +1,30 @@
+<form (submit)="loginRequest()" #loginForm="ngForm">
+  <div class="form-group">
+    <label for="exampleInputEmail1">Email address</label>
+    <input type="text" [(ngModel)]="name" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email" required #userName="ngModel">
+    @if (userName.invalid && userName.touched) {
+      <div class="text-danger">
+        <p>Please enter your user name</p>
+      </div>
+    }
+  </div>
+  <div class="form-group">
+    <label for="exampleInputPassword1">Password</label>
+    <input type="password" [(ngModel)]="password" class="form-control" id="exampleInputPassword1" name="password" required #userPassword="ngModel">
+    @if (userPassword.invalid && userPassword.touched) {
+      <div class="text-danger">
+        <p>Please enter your password</p>
+      </div>
+    }
+  </div>
+  <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary">Login</button>
+  @if (invalidResponse) {
+    <div class="text-danger">
+      <p>Wrong email or password</p>
+    </div>
+  }
+</form>
+
+<div class="create-acount-link">
+  <a routerLink="/Register">Create Acount</a>
+</div>

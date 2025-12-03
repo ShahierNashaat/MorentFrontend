@@ -1,0 +1,75 @@
+.row {
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+.rental-info span, .card-details span, .paypal-email span {
+  font-weight: bold;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.billing-info span, .rental-info>span, .payment-method>span, .confirmation>span {
+  font-weight: bold;
+  font-size: 20px;
+}
+.card-details, .paypal-email {
+  margin-top: 40px;
+}
+.payment-method>span, .rental-info>span, .confirmation>span {
+  display: block;
+  margin-bottom: 20px;
+}
+.rent-container {
+  display: flex;
+}
+.rent-container form {
+  flex-grow: 3;
+}
+.car-details {
+  flex-grow: 2;
+  padding: 30px;
+}
+.car-details p {
+  width: 100%;
+}
+.car-details h4 {
+  font-weight: bold;
+}
+.car-img-title img {
+  width: 200px;
+  border-radius: 5px;
+}
+.car-img-title span {
+  font-size: 20px;
+  margin-left: 20px;
+}
+.total-price {
+  margin-top: 20px;
+}
+.total-price span:nth-child(2) {
+  font-weight: bold;
+}
+.total-price>span {
+  font-size: 18px;
+  margin-right: 10px;
+}
+.rent-container form button {
+  margin-top: 20px;
+}
+.custom-radio {
+  margin-bottom: 5px;
+}
+.confirmation .form-check {
+  margin-bottom: 5px;
+}
+.confirmation label {
+  font-size: 18px;
+}
+
+@media screen and (max-width: 992px) {
+  .rent-container {
+    flex-direction: column;
+  }
+  form {
+    order: 2;
+  }
+}

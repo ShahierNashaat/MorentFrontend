@@ -1,0 +1,216 @@
+<div class="rent-container">
+  <form #rentForm="ngForm" (submit)="rentRequest()">
+    <div class="billing-info">
+      <span>Billing Info</span>
+      <div class="row">
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Name" required [(ngModel)]="rent.userName" name="userName" #userName="ngModel">
+          @if (userName.invalid && userName.touched) {
+            <div class="text-danger">
+              <p>Please enter your name</p>
+            </div>
+          }
+        </div>
+        <div class="col">
+          <input type="tel" class="form-control" placeholder="Phone Number" pattern="[0-9]{11}" required [(ngModel)]="rent.userPhone" name="userPhone" #userPhone="ngModel">
+          @if (userPhone.invalid && userPhone.touched) {
+            <div class="text-danger">
+              <p>Please enter your phone</p>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Address" required [(ngModel)]="rent.userAddress" name="userAddress" #userAddress="ngModel">
+          @if (userAddress.invalid && userAddress.touched) {
+            <div class="text-danger">
+              <p>Please enter your address</p>
+            </div>
+          }
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Town or City" required [(ngModel)]="rent.userCity" name="userCity" #userCity="ngModel">
+          @if (userCity.invalid && userCity.touched) {
+            <div class="text-danger">
+              <p>Please enter your city</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <hr />
+    <div class="rental-info">
+      <span>Rental Info</span>
+      <div class="pick-up">
+        <span>Pick-Up</span>
+        <div class="row">
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Location" required [(ngModel)]="rent.pickUpLocation" name="pickUpLocation" #pickUpLocation="ngModel">
+            @if (pickUpLocation.invalid && pickUpLocation.touched) {
+              <div class="text-danger">
+                <p>Please enter your pick-up location</p>
+              </div>
+            }
+          </div>
+          <div class="col">
+            <input type="date" class="form-control" placeholder="Date" required [(ngModel)]="rent.pickUpDate" name="pickUpDate" (change)="calculateTotalRentPrice()" #pickUpDate="ngModel">
+            @if (pickUpDate.invalid && pickUpDate.touched) {
+              <div class="text-danger">
+                <p>Please enter your pick-up date</p>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <input type="time" class="form-control" placeholder="Time" required [(ngModel)]="rent.pickUpTime" name="pickUpTime" #pickUpTime="ngModel">
+            @if (pickUpTime.invalid && pickUpTime.touched) {
+              <div class="text-danger">
+                <p>Please enter your pick-up time</p>
+              </div>
+            }
+          </div>
+          <div class="col">
+          </div>
+        </div>
+      </div>
+      <div class="drop-off">
+        <span>Drop-Off</span>
+        <div class="row">
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Location" required [(ngModel)]="rent.dropOffLocation" name="dropOffLocation" #dropOffLocation="ngModel">
+            @if (dropOffLocation.invalid && dropOffLocation.touched) {
+              <div class="text-danger">
+                <p>Please enter your drop-off location</p>
+              </div>
+            }
+          </div>
+          <div class="col">
+            <input type="date" class="form-control" placeholder="Date" required [(ngModel)]="rent.dropOffDate" name="dropOffDate" (change)="calculateTotalRentPrice()" #dropOffDate="ngModel">
+            @if (dropOffDate.invalid && dropOffDate.touched) {
+              <div class="text-danger">
+                <p>Please enter your drop-off date</p>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <input type="time" class="form-control" placeholder="Time" required [(ngModel)]="rent.dropOffTime" name="dropOffTime" #dropOffTime="ngModel">
+            @if (dropOffTime.invalid && dropOffTime.touched) {
+              <div class="text-danger">
+                <p>Please enter your drop-off time</p>
+              </div>
+            }
+          </div>
+          <div class="col">
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr />
+    <div class="payment-method">
+      <span>Payment Method</span>
+      <div class="custom-control custom-radio">
+        <input type="radio" id="customRadio1" name="paymentMethod" class="custom-control-input" value="visa" [(ngModel)]="paymentMethod" required>
+        <label class="custom-control-label" for="customRadio1">Credit Card</label>
+      </div>
+      <div class="custom-control custom-radio">
+        <input type="radio" id="customRadio2" name="paymentMethod" class="custom-control-input" value="paypal" [(ngModel)]="paymentMethod">
+        <label class="custom-control-label" for="customRadio2">Paypal</label>
+      </div>
+      <div class="card-details" [hidden]="paymentMethod != 'visa'">
+        <span>Card Number</span>
+        <div class="row">
+          <div class="col">
+            <input type="text" maxlength="16" pattern="^(\d+){16}$" inputmode="numeric" class="form-control" placeholder="Card number" [required]="paymentMethod == 'visa'" [(ngModel)]="rent.cardNumber" name="cardNumber" [disabled]="paymentMethod != 'visa'" #cardNumber="ngModel">
+            @if (cardNumber.invalid && cardNumber.touched) {
+              <div class="text-danger">
+                <p>Please enter the right card number</p>
+              </div>
+            }
+          </div>
+          <div class="col">
+            <input type="month" class="form-control" placeholder="Expiration date" [required]="paymentMethod == 'visa'" [(ngModel)]="rent.cardExDate" name="cardExDate" [disabled]="paymentMethod != 'visa'" #cardExDate="ngModel">
+            @if (cardExDate.invalid && cardExDate.touched) {
+              <div class="text-danger">
+                <p>Please enter the card expiration date</p>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <input type="text" class="form-control" placeholder="Card holder" [required]="paymentMethod == 'visa'" [(ngModel)]="rent.cardNameHolder" name="cardNameHolder" [disabled]="paymentMethod != 'visa'" #cardNameHolder="ngModel">
+            @if (cardNameHolder.invalid && cardNameHolder.touched) {
+              <div class="text-danger">
+                <p>Please enter the card name holder</p>
+              </div>
+            }
+          </div>
+          <div class="col">
+            <input type="text" class="form-control" placeholder="CVC" maxlength="4" pattern="[0-9]{3,4}" [required]="paymentMethod == 'visa'" [(ngModel)]="rent.cardCvc" name="cardCvc" [disabled]="paymentMethod != 'visa'" #cardCvc="ngModel">
+            @if (cardCvc.invalid && cardCvc.touched) {
+              <div class="text-danger">
+                <p>Please enter the card cvc</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="paypal-email" [hidden]="paymentMethod != 'paypal'">
+        <span>Email</span>
+        <div class="row">
+          <div class="col">
+            <input email type="email" class="form-control" placeholder="example@email.com" [required]="paymentMethod == 'paypal'" [(ngModel)]="rent.paypalEmail" name="paypalEmail" [disabled]="paymentMethod != 'paypal'" #paypalEmail="ngModel">
+            @if (paypalEmail.invalid && paypalEmail.touched) {
+              <div class="text-danger">
+                <p>Please enter your paypal email</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr />
+    <div class="confirmation">
+      <span>Confirmation</span>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="marketingEmail">
+        <label class="form-check-label" for="marketingEmail">
+          I agree with sending a Marketing and newsletter emails, No spam, promissed!
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="termsConditions" required [(ngModel)]="confirmConditions" name="conditionsCtrl" #conditionsCtrl="ngModel">
+        <label class="form-check-label" for="termsConditions">
+          I agree with our terms, conditions, and privacy policy.
+        </label>
+        @if (conditionsCtrl.invalid && conditionsCtrl.touched) {
+          <div class="text-danger">
+            <p>Please confirm our conditions</p>
+          </div>
+        }
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit" [disabled]="rentForm.invalid">Rent Now</button>
+    @if (responseError) {
+      <div class="text-danger">
+        <p>Something went wrong</p>
+      </div>
+    }
+  </form>
+  <div class="car-details">
+    <h4>Rental Summary</h4>
+    <p>Prices may change depends on the lenght of<br> the rental and the price of your rental car.</p>
+    <div class="car-img-title">
+      <img [src]="car.imgUrl" [alt]="car.name" />
+      <span>{{car.name}}</span>
+    </div>
+    <div class="total-price">
+      <span>Total Rental Price:</span>
+      <span>{{this.rent.totalRentPrice | currency}}</span>
+    </div>
+  </div>
+</div>

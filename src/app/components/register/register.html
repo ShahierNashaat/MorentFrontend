@@ -1,0 +1,50 @@
+<form (submit)="registerRequest()" #registerForm="ngForm">
+  <div class="form-group">
+    <label for="exampleInputUserName1">User Name</label>
+    <input type="text" [(ngModel)]="userName" class="form-control" id="exampleInputUserName1" name="userName" required #userUserName="ngModel" minlength="3">
+    @if (userUserName.invalid && userUserName.touched) {
+      <div class="text-danger">
+        <p>Please enter your user name and it should be more than three characters</p>
+      </div>
+    }
+  </div>
+  <div class="form-group">
+    <label for="exampleInputEmail1">Email address</label>
+    <input type="email" [(ngModel)]="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email" required #userEmail="ngModel">
+    @if (userEmail.invalid && userEmail.touched) {
+      <div class="text-danger">
+        <p>Please enter your email</p>
+      </div>
+    }
+  </div>
+  <div class="form-group">
+    <label for="exampleInputPassword1">Password</label>
+    <input type="password" [(ngModel)]="password" class="form-control" id="exampleInputPassword1" name="password" required #userPassword="ngModel"
+      pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$"
+    >
+    @if (userPassword.invalid && userPassword.touched) {
+      <div class="text-danger">
+        <p>Password should be 8 characters and contain at least one upper character,<br> one lower character, one number, and one special character </p>
+      </div>
+    }
+  </div>
+  <div class="form-group">
+    <label for="exampleInputConfirmPassword1">Confirm Password</label>
+    <input type="password" [(ngModel)]="confirmPassword" class="form-control" id="exampleInputConfirmPassword1" name="confirmPassword" required #userConfirmPassword="ngModel">
+    @if ((userConfirmPassword.invalid && userConfirmPassword.touched) || (password !== confirmPassword)) {
+      <div class="text-danger">
+        <p>Confirm password should match the password</p>
+      </div>
+    }
+  </div>
+  <button type="submit" [disabled]="registerForm.invalid || (password !== confirmPassword)" class="btn btn-primary">Sign up</button>
+  @if (invalidResponse) {
+    <div class="text-danger">
+      <p>{{errors}}</p>
+    </div>
+  }
+</form>
+
+<div class="login-link">
+  <a routerLink="/Login">I have an account</a>
+</div>

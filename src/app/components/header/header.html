@@ -1,0 +1,28 @@
+<div class="header-container">
+  <div class="title">
+    <a routerLink="/Home">
+      <h1>MORENT</h1>
+    </a>
+  </div>
+  <div class="search-container">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" placeholder="Search something here" [(ngModel)]="searchValue" />
+    <button [routerLink]="['/Category/',searchValue]"><i class="fa-solid fa-list"></i></button>
+  </div>
+  <div class="user-container">
+    @if(isUserLoged){
+      <div class="dropdown show">
+        <a class="btn btn-primary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Hello {{userName}}
+        </a>
+
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+          <a class="dropdown-item" href="#" (click)="logout()">Log out</a>
+        </div>
+      </div>
+    }
+    @else{
+      <a routerLink="/Login" class="login-button">Login</a>
+    }
+  </div>
+</div>
